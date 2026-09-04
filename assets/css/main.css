@@ -1,0 +1,118 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   FENNEL & LOVE — design-system plugin
+   Refactoring UI methodology, light theme.
+   ============================================================ */
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --bg: 253 252 250; /* cream-50 */
+    --surface: 255 255 255;
+    --ink: 43 42 39;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-cream-50 text-ink font-sans;
+    font-feature-settings: 'cv11', 'ss01';
+  }
+
+  /* Refactoring UI: start grey, one strong accent for focus rings. */
+  ::selection {
+    @apply bg-fennel-200 text-fennel-800;
+  }
+
+  h1, h2, h3, h4 {
+    @apply text-ink;
+  }
+}
+
+@layer components {
+  /* --- Reusable UI primitives (the "plugin" surface) --- */
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5
+           text-sm font-semibold transition-all duration-200 ease-soft
+           focus:outline-none focus-visible:shadow-focus
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-primary {
+    @apply btn bg-fennel-600 text-white hover:bg-fennel-700 active:bg-fennel-800
+           shadow-card hover:shadow-card-hover;
+  }
+
+  .btn-love {
+    @apply btn bg-love-500 text-white hover:bg-love-600 active:bg-love-600
+           shadow-card hover:shadow-card-hover;
+  }
+
+  .btn-ghost {
+    @apply btn bg-transparent text-ink-soft hover:bg-cream-100 active:bg-cream-200;
+  }
+
+  .btn-outline {
+    @apply btn bg-white text-ink border border-ink-line hover:bg-cream-100;
+  }
+
+  .card {
+    @apply rounded-2xl bg-white border border-cream-200 shadow-card
+           transition-all duration-200 ease-soft;
+  }
+
+  .card-interactive {
+    @apply card hover:shadow-card-hover hover:-translate-y-0.5;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1
+           text-micro font-medium;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1.5
+           text-small font-medium border transition-colors cursor-pointer;
+  }
+
+  .input {
+    @apply w-full rounded-xl border border-ink-line bg-white px-4 py-2.5
+           text-body text-ink placeholder:text-ink-faint
+           focus:outline-none focus:border-fennel-400 focus:shadow-focus
+           transition-colors;
+  }
+
+  .container-narrow {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+
+  .section {
+    @apply py-20 sm:py-28;
+  }
+
+  .text-gradient {
+    @apply bg-gradient-to-br from-fennel-600 via-fennel-500 to-love-400
+           bg-clip-text text-transparent;
+  }
+}
+
+@layer utilities {
+  .balance {
+    text-wrap: balance;
+  }
+  .pretty {
+    text-wrap: pretty;
+  }
+  .grid-subtle {
+    background-image: radial-gradient(theme('colors.cream.300') 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+}
